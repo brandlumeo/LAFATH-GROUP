@@ -1,0 +1,39 @@
+import { CORPORATE_IMAGES } from '../data/navigation'
+
+function PageHero({ eyebrow, title, description, image = CORPORATE_IMAGES.skyline }) {
+  return (
+    <section className="relative overflow-hidden border-b border-black/10 bg-black text-white">
+      <img
+        src={image}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/25"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:py-24 lg:px-8">
+        {eyebrow && (
+          <div className="flex items-center gap-3">
+            <span className="h-px w-8 shrink-0 bg-white/70" />
+            <p className="text-[11px] font-semibold tracking-[0.28em] text-white/90 uppercase">
+              {eyebrow}
+            </p>
+          </div>
+        )}
+        <h1 className="font-display mt-4 max-w-3xl text-[clamp(1.65rem,6.5vw,1.875rem)] leading-tight font-semibold tracking-[0.06em] text-white uppercase sm:text-5xl">
+          {title}
+        </h1>
+        {description && (
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
+            {description}
+          </p>
+        )}
+      </div>
+    </section>
+  )
+}
+
+export default PageHero

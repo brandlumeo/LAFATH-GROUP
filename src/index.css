@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-navy-950: #040e1f;
+  --color-navy-900: #07162e;
+  --color-navy-800: #0c2244;
+  --color-navy-700: #133261;
+  --color-navy-600: #1c4582;
+}
+
+@layer utilities {
+  .bg-navy-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .bg-navy-radial {
+    background-image: radial-gradient(circle at 80% 20%, rgba(28, 69, 130, 0.45) 0%, rgba(7, 22, 46, 0) 55%);
+  }
+}
+
+html[lang="ml"] body,
+html[lang="ml"] .font-display,
+html[lang="ml"] .font-serif,
+html[lang="ml"] .font-sans {
+  font-family: "Noto Sans Malayalam", "Plus Jakarta Sans", system-ui, sans-serif;
+  letter-spacing: normal;
+}
+
+/* Keep flex/grid content shrinkable and long bilingual copy contained. */
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body, #root {
+    min-width: 0;
+  }
+
+  main, main section, main article, main form,
+  main .grid > *, main .flex > *, footer .grid > * {
+    min-width: 0;
+  }
+
+  h1, h2, h3, p, a, label, button {
+    overflow-wrap: anywhere;
+  }
+
+  img, iframe, input, select, textarea {
+    max-width: 100%;
+  }
+
+  input, select, textarea {
+    min-width: 0;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+.mobile-navigation {
+  max-height: calc(100vh - 4.5rem);
+  max-height: calc(100dvh - 4.5rem);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+@media (max-width: 639px) {
+  main input, main select, main textarea {
+    font-size: 1rem;
+    min-height: 44px;
+  }
+
+  main a.rounded-full, main button.rounded-full {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  main section > .mx-auto,
+  main section.mx-auto {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.site-header {
+  display: flex;
+  flex-direction: column;
+  max-height: 100vh;
+  max-height: 100dvh;
+}
+
+.site-header .mobile-navigation {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+}
