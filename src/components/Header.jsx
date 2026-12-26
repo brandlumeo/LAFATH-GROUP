@@ -6,6 +6,7 @@ import { useLanguage } from '../hooks/useLanguage'
 function Header() {
   const [mobileOpenPath, setMobileOpenPath] = useState(null)
   const [businessesOpenPath, setBusinessesOpenPath] = useState(null)
+  const [scrolled, setScrolled] = useState(false)
   const dropdownRef = useRef(null)
   const mobileToggleRef = useRef(null)
   const { pathname } = useLocation()
@@ -18,6 +19,15 @@ function Header() {
     setMobileOpenPath(null)
     setBusinessesOpenPath(null)
   }
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 24)
+    }
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   useEffect(() => {
     if (!businessesOpen) return
@@ -39,6 +49,15 @@ function Header() {
       document.removeEventListener('keydown', handleEscape)
     }
   }, [businessesOpen])
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 24)
+    }
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -104,15 +123,41 @@ function Header() {
   )
 
   return (
-    <header className="site-header sticky top-0 z-50 border-b border-white/10 bg-navy-950/92 text-white backdrop-blur-xl">
-      <div className="mx-auto flex w-full max-w-7xl shrink-0 items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 sm:py-4 lg:px-8">
+    <header
+      className={`site-header fixed top-0 right-0 left-0 z-50 text-white transition-all duration-300 ${
+        scrolled || mobileOpen
+          ? 'border-b border-white/15 bg-navy-950/90 backdrop-blur-xl'
+          : 'border-b border-transparent bg-transparent'
+      }`}
+    >
+      <div className="header-bar mx-auto flex w-full max-w-7xl shrink-0 items-center justify-between gap-2 px-3 py-2 sm:gap-4 sm:px-6 sm:py-3 lg:px-8">
         {/* Brand */}
-        <Link to="/" className="group flex min-w-0 flex-col">
-          <span className="font-display text-sm font-semibold tracking-[0.16em] sm:tracking-[0.26em] text-white uppercase transition-opacity group-hover:opacity-90 sm:text-xl">
-            {t.brandName}
-          </span>
-          <span className="text-[9px] tracking-[0.05em] text-white/55 sm:text-[10px] sm:tracking-[0.26em] uppercase">
-            {CONTACT_INFO.domain}
+        <Link
+          to="/"
+          onClick={closeMenus}
+          aria-label={t.brandName}
+          className="group flex min-w-0 shrink-0 items-center transition-opacity hover:opacity-90"
+        >
+          <span className="navbar-logo shrink-0">
+            <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
+              <defs>
+                <filter id="lafath-logo-remove-background" colorInterpolationFilters="sRGB">
+                  <feColorMatrix
+                    type="matrix"
+                    values="0 0 0 0 1
+                            0 0 0 0 1
+                            0 0 0 0 1
+                            0.26575 0.894 0.09025 0 -0.25"
+                  />
+                </filter>
+              </defs>
+            </svg>
+            <img
+              src={import.meta.env.BASE_URL + 'lafath-logo.jpeg'}
+              alt="LAFATH Group"
+              width="1080"
+              height="900"
+            />
           </span>
         </Link>
 
@@ -154,7 +199,7 @@ function Header() {
             </button>
 
             {businessesOpen && (
-              <div className="absolute left-0 mt-4 w-72 rounded-2xl border border-white/15 bg-navy-900/98 p-2.5 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+              <div className="business-dropdown absolute left-0 mt-4 w-72 rounded-2xl border border-white/15 bg-navy-900/98 p-2.5 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] backdrop-blur-xl">
                 <p className="px-3 pt-1 pb-2 text-[10px] font-semibold tracking-[0.22em] text-white/50 uppercase">
                   {t.header.groupDivisions}
                 </p>
@@ -165,7 +210,7 @@ function Header() {
                       key={biz.id}
                       to={biz.to}
                       onClick={closeMenus}
-                      className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm text-white transition-colors hover:bg-navy-800"
+                      className="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm text-white transition-colors hover:bg-navy-800"
                     >
                       <div>
                         <p className="font-medium">{bizT.name}</p>
@@ -197,13 +242,13 @@ function Header() {
         {/* Right Actions (Language + Store) */}
         <div className="hidden shrink-0 items-center gap-3 xl:flex">
           {renderLanguageSwitcher()}
-          <Link
-            to={CONTACT_INFO.storeHref}
+          <a
+            href={CONTACT_INFO.storeHref}
             className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-xs font-semibold tracking-[0.12em] text-navy-950 uppercase shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50"
           >
             <span>{t.header.visitStore}</span>
             <span aria-hidden="true">&rarr;</span>
-          </Link>
+          </a>
         </div>
 
         {/* Mobile/Tablet Right Controls */}
@@ -234,7 +279,7 @@ function Header() {
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <div id="mobile-navigation" className="mobile-navigation border-t border-white/10 bg-navy-950 px-4 py-4 xl:hidden">
-          <nav aria-label={t.header.mobileNavLabel} className="mx-auto flex max-w-3xl flex-col gap-1.5">
+          <nav aria-label={t.header.mobileNavLabel} className="mx-auto flex max-w-3xl flex-col gap-1">
             <NavLink to="/" end onClick={closeMenus} className={navLinkClass}>
               {t.header.nav['/']}
             </NavLink>
@@ -258,7 +303,7 @@ function Header() {
                     >
                       <span className="min-w-0">{bizT.name}</span>
                       <span
-                        className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
+                        className={`max-w-[45%] shrink-0 rounded-full px-2 py-0.5 text-right text-[10px] font-semibold uppercase ${
                           biz.isLive ? 'bg-white text-navy-900' : 'text-white/65'
                         }`}
                       >
@@ -277,13 +322,13 @@ function Header() {
             ))}
 
             <div className="mt-2 flex items-center border-t border-white/10 pt-4">
-              <Link
-                to={CONTACT_INFO.storeHref}
+              <a
+                href={CONTACT_INFO.storeHref}
                 onClick={closeMenus}
                 className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-white px-4 py-2 text-center text-xs font-semibold tracking-wider text-navy-950 uppercase"
               >
                 {t.header.visitStore}
-              </Link>
+              </a>
             </div>
           </nav>
         </div>

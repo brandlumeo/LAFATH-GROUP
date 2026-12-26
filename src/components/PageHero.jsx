@@ -2,7 +2,7 @@ import { CORPORATE_IMAGES } from '../data/navigation'
 
 function PageHero({ eyebrow, title, description, image = CORPORATE_IMAGES.skyline }) {
   return (
-    <section className="relative overflow-hidden border-b border-black/10 bg-black text-white">
+    <section className="relative flex min-h-[22rem] min-h-[68svh] overflow-hidden border-b border-black/10 bg-black text-white sm:min-h-[72vh] lg:min-h-[75vh]">
       <img
         src={image}
         alt=""
@@ -14,7 +14,7 @@ function PageHero({ eyebrow, title, description, image = CORPORATE_IMAGES.skylin
         className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/25"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:py-24 lg:px-8">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-col justify-center px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-16 lg:px-8 lg:pt-32 lg:pb-20">
         {eyebrow && (
           <div className="flex items-center gap-3">
             <span className="h-px w-8 shrink-0 bg-white/70" />

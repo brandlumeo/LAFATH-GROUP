@@ -112,7 +112,7 @@ function Contact() {
 
           {/* Contact Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-navy-900/15 bg-gradient-to-b from-navy-900 to-navy-950 p-5 sm:p-7 text-white shadow-2xl sm:p-10">
+            <div className="rounded-3xl border border-navy-900/15 bg-gradient-to-b from-navy-900 to-navy-950 p-5 sm:p-8 lg:p-7 xl:p-10 text-white shadow-2xl">
               <p className="text-[11px] font-semibold tracking-[0.22em] text-white/60 uppercase">
                 {t.contact.formEyebrow}
               </p>
@@ -145,7 +145,7 @@ function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                     <div>
                       <label htmlFor="contact-name" className="block text-[11px] font-semibold tracking-[0.16em] text-white/75 uppercase">
                         {t.contact.labels.name}
@@ -178,7 +178,7 @@ function Contact() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                     <div>
                       <label htmlFor="contact-phone" className="block text-[11px] font-semibold tracking-[0.16em] text-white/75 uppercase">
                         {t.contact.labels.phone}
@@ -259,7 +259,7 @@ function Contact() {
               href="https://maps.google.com/?q=LAFATH+Group"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-navy-900 px-5 py-2 text-xs font-semibold tracking-[0.12em] text-navy-900 uppercase transition-colors hover:bg-navy-900 hover:text-white"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-navy-900 px-5 py-2 text-xs font-semibold tracking-[0.12em] text-navy-900 uppercase transition-colors hover:bg-navy-900 hover:text-white sm:w-auto"
             >
               <span>{t.contact.mapBtn}</span>
               <span aria-hidden="true">&rarr;</span>

@@ -91,7 +91,7 @@ function About() {
             <img
               src={CORPORATE_IMAGES.meeting}
               alt={t.about.meetingImageAlt}
-              className="h-72 w-full object-cover sm:h-96"
+              className="h-60 w-full object-cover sm:h-80 lg:h-96"
             />
           </div>
 
@@ -142,7 +142,7 @@ function About() {
           </div>
           <Link
             to="/contact"
-            className="shrink-0 rounded-full bg-white px-6 py-3 text-xs font-semibold tracking-[0.12em] text-navy-950 uppercase transition-colors hover:bg-blue-50"
+            className="w-full shrink-0 rounded-full bg-white px-6 py-3 text-center text-xs font-semibold tracking-[0.12em] text-navy-950 uppercase transition-colors hover:bg-blue-50 sm:w-auto"
           >
             {t.about.snapshotCta}
           </Link>

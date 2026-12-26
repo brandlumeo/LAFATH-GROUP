@@ -57,11 +57,11 @@ function Careers() {
       {/* Culture Highlight Banner */}
       <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center overflow-hidden rounded-3xl border border-navy-900/12 bg-navy-900/[0.03] lg:grid-cols-12">
-          <div className="h-56 bg-navy-950 lg:col-span-5 lg:h-full">
+          <div className="relative aspect-[16/10] bg-navy-950 sm:aspect-[16/9] lg:col-span-5 lg:aspect-auto lg:min-h-64">
             <img
               src={CORPORATE_IMAGES.team}
               alt={t.careers.cultureImageAlt}
-              className="h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
           <div className="p-7 sm:p-10 lg:col-span-7">
@@ -141,7 +141,7 @@ function Careers() {
 
           {/* Application Form */}
           <div id="apply-form" className="scroll-mt-24 lg:col-span-5">
-            <div className="xl:sticky xl:top-28 overflow-hidden rounded-3xl border border-navy-900/15 bg-gradient-to-b from-navy-900 to-navy-950 p-5 sm:p-7 text-white shadow-2xl sm:p-9">
+            <div className="career-form-panel overflow-hidden rounded-3xl border border-navy-900/15 bg-gradient-to-b from-navy-900 to-navy-950 p-5 sm:p-8 lg:p-6 xl:p-9 text-white shadow-2xl">
               <p className="text-[11px] font-semibold tracking-[0.22em] text-white/60 uppercase">
                 {t.careers.formEyebrow}
               </p>

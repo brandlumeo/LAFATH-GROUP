@@ -7,7 +7,7 @@ const CURRENT_YEAR = new Date().getFullYear()
 const SOCIAL_LINKS = [
   {
     name: 'Instagram',
-    href: 'https://instagram.com',
+    href: 'https://www.instagram.com/lafathgroup?fqnt=MmNvcWlsMHNqb2Jk',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-4 w-4" aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -18,7 +18,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'Facebook',
-    href: 'https://facebook.com',
+    href: 'https://www.facebook.com/profile.php?id=61597701099461',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-4 w-4" aria-hidden="true">
         <path strokeLinecap="round" strokeLinejoin="round" d="M15 3h-3a4 4 0 00-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 011-1h3V3z" />
@@ -27,7 +27,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'LinkedIn',
-    href: 'https://linkedin.com',
+    href: 'https://www.linkedin.com/in/lafath-group-234a4a457',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-4 w-4" aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -55,13 +55,13 @@ function Footer() {
               {t.footer.tagline}
             </p>
             <div className="mt-6">
-              <Link
-                to={CONTACT_INFO.storeHref}
+              <a
+                href={CONTACT_INFO.storeHref}
                 className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-xs font-semibold tracking-[0.12em] text-navy-950 uppercase transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50"
               >
                 <span>{t.footer.visitStore}</span>
                 <span aria-hidden="true">&rarr;</span>
-              </Link>
+              </a>
             </div>
           </div>
 
@@ -126,14 +126,6 @@ function Footer() {
                 </a>
               </li>
               <li className="flex flex-wrap gap-4 pt-1 text-xs font-medium">
-                <a
-                  href={CONTACT_INFO.whatsappHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
-                >
-                  {t.footer.whatsapp}
-                </a>
                 <Link
                   to={CONTACT_INFO.mapHref}
                   className="text-white/85 underline decoration-white/40 underline-offset-4 hover:text-white hover:decoration-white"
@@ -143,7 +135,19 @@ function Footer() {
               </li>
             </ul>
 
-            <div className="mt-5 flex items-center gap-2.5">
+            <div className="mt-5 flex flex-wrap items-center gap-2 sm:gap-2.5">
+              <a
+                href={CONTACT_INFO.whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={t.footer.whatsapp}
+                title={t.footer.whatsapp}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-navy-950"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+                  <path d="M12.03 2a9.94 9.94 0 0 0-8.6 14.92L2 22l5.22-1.37A9.98 9.98 0 1 0 12.03 2Zm0 18.3a8.3 8.3 0 0 1-4.24-1.16l-.3-.18-3.1.82.83-3.02-.2-.31A8.3 8.3 0 1 1 12.03 20.3Zm4.57-6.21c-.25-.12-1.47-.72-1.7-.8-.23-.08-.4-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.53.06-.25-.12-1.05-.38-2-.99-.74-.49-1.23-1.1-1.38-1.34-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07 0 1.23.89 2.41 1.01 2.58.13.16 1.75 2.67 4.24 3.74.59.26 1.05.42 1.41.54.59.18 1.12.16 1.55.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.23-.17-.48-.29Z"/>
+                </svg>
+              </a>
               {SOCIAL_LINKS.map((social) => (
                 <a
                   key={social.name}
@@ -151,7 +155,7 @@ function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={t.footer.socialLabels[social.name]}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-navy-950"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-navy-950"
                 >
                   {social.icon}
                 </a>
@@ -161,7 +165,7 @@ function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-2 text-center sm:text-left border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 text-center md:text-left border-t border-white/10 pt-6 text-xs text-white/55 md:flex-row">
           <p>&copy; {CURRENT_YEAR} {t.brandName} ({CONTACT_INFO.domain}). {t.footer.rightsReserved}</p>
           <p>{t.footer.languageNote}</p>
         </div>

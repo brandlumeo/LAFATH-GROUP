@@ -114,3 +114,133 @@ html[lang="ml"] .font-sans {
   min-height: 0;
   max-height: none;
 }
+
+/* Show the original LAFATH emblem without its wordmark. */
+.navbar-logo {
+  position: relative;
+  display: block;
+  width: clamp(2.75rem, 4vw, 3.5rem);
+  aspect-ratio: 1.2;
+  overflow: hidden;
+}
+
+.navbar-logo img {
+  position: absolute;
+  left: 46%;
+  top: 68%;
+  width: 300%;
+  height: auto;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  filter: url(#lafath-logo-remove-background);
+}
+
+/* Initial website loading screen. */
+.site-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  background: var(--color-navy-950);
+  opacity: 1;
+  transition: opacity 240ms ease-out, visibility 240ms ease-out;
+}
+
+.site-preloader--leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-logo {
+  width: clamp(4.25rem, 15vw, 5.5rem);
+}
+
+.preloader-spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: preloader-spin 800ms linear infinite;
+}
+
+@keyframes preloader-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-preloader { transition: none; }
+  .preloader-spinner { animation: none; }
+}
+
+/* Adaptive header, compact landscape menus, and touch-friendly controls. */
+html {
+  scroll-padding-top: 6rem;
+}
+
+.site-header .mobile-navigation nav > a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.business-dropdown {
+  max-height: calc(100dvh - 7rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 639px) {
+  .header-bar .navbar-logo {
+    width: 2.75rem;
+  }
+
+  main .rounded-full > svg {
+    flex-shrink: 0;
+  }
+
+  main h1, main h2 {
+    text-wrap: balance;
+  }
+
+  main input, main select, main textarea {
+    width: 100%;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .header-bar {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .header-bar .navbar-logo {
+    width: 2.4rem;
+  }
+
+  .site-preloader {
+    gap: 1rem;
+  }
+
+  .preloader-logo {
+    width: clamp(3.25rem, 16vh, 4.75rem);
+  }
+}
+
+@media (min-width: 1280px) and (min-height: 950px) {
+  .career-form-panel {
+    position: sticky;
+    top: 7rem;
+  }
+}
+
+@media (pointer: coarse) {
+  main a.rounded-full, main button.rounded-full {
+    min-height: 44px;
+  }
+}

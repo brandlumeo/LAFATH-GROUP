@@ -86,7 +86,7 @@ function News() {
         {/* Featured Story with Split Image */}
         {featuredItem && featuredT && (
           <article className="mt-10 grid grid-cols-1 overflow-hidden rounded-3xl border border-navy-900/15 bg-navy-950 text-white shadow-2xl lg:grid-cols-12">
-            <div className="relative min-h-56 bg-navy-900 lg:col-span-5">
+            <div className="relative aspect-[16/10] bg-navy-900 sm:aspect-[16/9] lg:col-span-5 lg:aspect-auto lg:min-h-72">
               <img
                 src={featuredItem.image}
                 alt={featuredT.imageAlt}
@@ -149,7 +149,7 @@ function News() {
                   </div>
                 </div>
 
-                <div className="p-7">
+                <div className="p-5 sm:p-7">
                   <h2 className="font-display text-xl font-semibold tracking-wide text-navy-900 uppercase">
                     {itemT.title}
                   </h2>

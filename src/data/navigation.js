@@ -1,17 +1,19 @@
+import architectureImg from '../assets/images/architecture.webp'
+import enterpriseImg from '../assets/images/enterprise.webp'
+import meetingImg from '../assets/images/meeting.webp'
+import officeTowerImg from '../assets/images/office-tower.webp'
+import skylineImg from '../assets/images/skyline.webp'
+import teamImg from '../assets/images/team.webp'
+import urbanRetailImg from '../assets/images/urban-retail.webp'
+
 export const CORPORATE_IMAGES = {
-  skyline:
-    'https://media.istockphoto.com/id/1351571961/photo/looking-directly-up-at-the-skyline-of-the-financial-district-in-central-london.webp?a=1&b=1&s=612x612&w=0&k=20&c=9x8J8P4v7zjtLX3I2Her_fndxqoX_hZ5Rzs0IroQhQI=',
-  officeTower:
-    'https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-  architecture:
-    'https://images.unsplash.com/photo-1548783300-70b41bc84f56?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-  team: 'https://plus.unsplash.com/premium_photo-1661758211006-d41106e4be4d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-  meeting:
-    'https://images.unsplash.com/photo-1531973576160-7125cd663d86?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-  urbanRetail:
-    'https://images.unsplash.com/photo-1552337223-9710a0e01fbc?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-  enterprise:
-    'https://plus.unsplash.com/premium_photo-1680281937048-735543c5c0f7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+  skyline: skylineImg,
+  officeTower: officeTowerImg,
+  architecture: architectureImg,
+  team: teamImg,
+  meeting: meetingImg,
+  urbanRetail: urbanRetailImg,
+  enterprise: enterpriseImg,
 }
 
 export const NAV_LINKS = [
@@ -87,5 +89,5 @@ export const CONTACT_INFO = {
   email: 'info@lafath.com',
   whatsappHref: 'https://wa.me/',
   mapHref: '/contact#map',
-  storeHref: '/businesses/boutique',
+  storeHref: 'https://store.lafath.com/',
 }
