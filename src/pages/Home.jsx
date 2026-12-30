@@ -1,21 +1,44 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BUSINESSES, CONTACT_INFO, CORPORATE_IMAGES } from '../data/navigation'
+import { BUSINESSES, CONTACT_INFO, CORPORATE_IMAGES, DESKTOP_HERO_IMAGES, HOME_HERO_IMAGES } from '../data/navigation'
 import { useLanguage } from '../hooks/useLanguage'
 
 function Home() {
   const { t } = useLanguage()
+  const [heroIndex, setHeroIndex] = useState(0)
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion || HOME_HERO_IMAGES.length <= 1) return undefined
+
+    const timer = window.setInterval(() => {
+      setHeroIndex((prev) => (prev + 1) % HOME_HERO_IMAGES.length)
+    }, 4500)
+
+    return () => window.clearInterval(timer)
+  }, [])
 
   return (
     <div className="bg-white text-navy-900">
       {/* Full-Bleed Corporate Photographic Hero */}
       <section className="relative flex min-h-[32rem] min-h-dvh overflow-hidden bg-black text-white md:h-screen">
-        <img
-          src={CORPORATE_IMAGES.skyline}
-          fetchPriority="high"
-          decoding="async"
-          alt={t.home.heroImageAlt}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        />
+        {HOME_HERO_IMAGES.map((imgSrc, index) => (
+          <picture key={imgSrc}>
+            {DESKTOP_HERO_IMAGES[imgSrc] && (
+              <source media="(min-width: 768px) and (orientation: landscape)" srcSet={DESKTOP_HERO_IMAGES[imgSrc]} />
+            )}
+            <img
+              src={imgSrc}
+              fetchPriority={index === 0 ? 'high' : 'auto'}
+              decoding="async"
+              alt={index === heroIndex ? t.home.heroImageAlt : ''}
+              aria-hidden={index !== heroIndex}
+              className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
+                index === heroIndex ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          </picture>
+        ))}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/25"

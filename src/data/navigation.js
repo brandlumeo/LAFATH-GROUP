@@ -1,6 +1,13 @@
 import architectureImg from '../assets/images/architecture.hd.jpg'
+import architectureWideImg from '../assets/images/architecture.wide.jpg'
 import contactHeroImg from '../assets/images/contact-hero.jpg'
+import contactHeroWideImg from '../assets/images/contact-hero.wide.jpg'
 import enterpriseImg from '../assets/images/enterprise.hd.jpg'
+import enterpriseWideImg from '../assets/images/enterprise.wide.jpg'
+import homeHero1Img from '../assets/images/home-hero-1.hd.jpg'
+import homeHero1WideImg from '../assets/images/home-hero-1.wide.jpg'
+import homeHero2Img from '../assets/images/home-hero-2.hd.jpg'
+import homeHero2WideImg from '../assets/images/home-hero-2.wide.jpg'
 import meetingImg from '../assets/images/meeting.hd.jpg'
 import officeTowerImg from '../assets/images/office-tower.hd.jpg'
 import skylineImg from '../assets/images/skyline.hd.jpg'
@@ -16,6 +23,19 @@ export const CORPORATE_IMAGES = {
   urbanRetail: urbanRetailImg,
   enterprise: enterpriseImg,
   contactHero: contactHeroImg,
+  homeHero1: homeHero1Img,
+  homeHero2: homeHero2Img,
+}
+
+export const HOME_HERO_IMAGES = [skylineImg, homeHero1Img, homeHero2Img]
+
+// Keep portrait compositions on mobile and use true widescreen artwork for large banners.
+export const DESKTOP_HERO_IMAGES = {
+  [architectureImg]: architectureWideImg,
+  [enterpriseImg]: enterpriseWideImg,
+  [contactHeroImg]: contactHeroWideImg,
+  [homeHero1Img]: homeHero1WideImg,
+  [homeHero2Img]: homeHero2WideImg,
 }
 
 export const NAV_LINKS = [

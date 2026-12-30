@@ -1,16 +1,21 @@
-import { CORPORATE_IMAGES } from '../data/navigation'
+import { CORPORATE_IMAGES, DESKTOP_HERO_IMAGES } from '../data/navigation'
 
 function PageHero({ eyebrow, title, description, image = CORPORATE_IMAGES.skyline }) {
   return (
     <section className="relative flex min-h-[22rem] min-h-[68svh] overflow-hidden border-b border-black/10 bg-black text-white sm:min-h-[72vh] lg:min-h-[75vh]">
-      <img
-        src={image}
-        fetchPriority="high"
-        decoding="async"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-      />
+      <picture>
+        {DESKTOP_HERO_IMAGES[image] && (
+          <source media="(min-width: 768px) and (orientation: landscape)" srcSet={DESKTOP_HERO_IMAGES[image]} />
+        )}
+        <img
+          src={image}
+          fetchPriority="high"
+          decoding="async"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        />
+      </picture>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/25"
