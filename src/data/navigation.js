@@ -1,10 +1,11 @@
-import architectureImg from '../assets/images/architecture.webp'
-import enterpriseImg from '../assets/images/enterprise.webp'
-import meetingImg from '../assets/images/meeting.webp'
-import officeTowerImg from '../assets/images/office-tower.webp'
-import skylineImg from '../assets/images/skyline.webp'
-import teamImg from '../assets/images/team.webp'
-import urbanRetailImg from '../assets/images/urban-retail.webp'
+import architectureImg from '../assets/images/architecture.hd.jpg'
+import contactHeroImg from '../assets/images/contact-hero.jpg'
+import enterpriseImg from '../assets/images/enterprise.hd.jpg'
+import meetingImg from '../assets/images/meeting.hd.jpg'
+import officeTowerImg from '../assets/images/office-tower.hd.jpg'
+import skylineImg from '../assets/images/skyline.hd.jpg'
+import teamImg from '../assets/images/team.hd.jpg'
+import urbanRetailImg from '../assets/images/urban-retail.hd.jpg'
 
 export const CORPORATE_IMAGES = {
   skyline: skylineImg,
@@ -14,6 +15,7 @@ export const CORPORATE_IMAGES = {
   meeting: meetingImg,
   urbanRetail: urbanRetailImg,
   enterprise: enterpriseImg,
+  contactHero: contactHeroImg,
 }
 
 export const NAV_LINKS = [

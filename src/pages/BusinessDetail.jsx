@@ -40,10 +40,10 @@ function BusinessDetail() {
                 {bizT.detailBody}
               </p>
 
-              <div className="mt-7 flex flex-wrap gap-4">
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
                 <Link
                   to="/contact"
-                  className="rounded-full bg-navy-900 px-6 py-3 text-xs font-semibold tracking-wider text-white uppercase transition-all hover:-translate-y-0.5 hover:bg-navy-800"
+                  className="inline-flex items-center justify-center rounded-full bg-navy-900 px-6 py-3 text-center text-xs font-semibold tracking-wider text-white uppercase transition-all hover:-translate-y-0.5 hover:bg-navy-800"
                 >
                   {bizT.detailCta}
                 </Link>
@@ -51,7 +51,7 @@ function BusinessDetail() {
                   href={CONTACT_INFO.whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full border border-navy-900/25 px-6 py-3 text-xs font-semibold tracking-wider text-navy-900 uppercase transition-colors hover:bg-navy-900/5"
+                  className="inline-flex items-center justify-center rounded-full border border-navy-900/25 px-6 py-3 text-center text-xs font-semibold tracking-wider text-navy-900 uppercase transition-colors hover:bg-navy-900/5"
                 >
                   {t.businessDetail.chatWhatsapp}
                 </a>

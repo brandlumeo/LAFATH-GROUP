@@ -89,6 +89,8 @@ function News() {
             <div className="relative aspect-[16/10] bg-navy-900 sm:aspect-[16/9] lg:col-span-5 lg:aspect-auto lg:min-h-72">
               <img
                 src={featuredItem.image}
+                loading="lazy"
+                decoding="async"
                 alt={featuredT.imageAlt}
                 className="absolute inset-0 h-full w-full object-cover"
               />
@@ -134,6 +136,8 @@ function News() {
                 <div className="relative h-52 overflow-hidden bg-navy-950">
                   <img
                     src={item.image}
+                    loading="lazy"
+                    decoding="async"
                     alt={itemT.imageAlt}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />

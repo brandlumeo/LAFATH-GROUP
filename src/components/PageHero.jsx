@@ -5,6 +5,8 @@ function PageHero({ eyebrow, title, description, image = CORPORATE_IMAGES.skylin
     <section className="relative flex min-h-[22rem] min-h-[68svh] overflow-hidden border-b border-black/10 bg-black text-white sm:min-h-[72vh] lg:min-h-[75vh]">
       <img
         src={image}
+        fetchPriority="high"
+        decoding="async"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover"

@@ -11,6 +11,8 @@ function Home() {
       <section className="relative flex min-h-[32rem] min-h-dvh overflow-hidden bg-black text-white md:h-screen">
         <img
           src={CORPORATE_IMAGES.skyline}
+          fetchPriority="high"
+          decoding="async"
           alt={t.home.heroImageAlt}
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         />
@@ -68,6 +70,8 @@ function Home() {
             <div className="overflow-hidden rounded-3xl border border-navy-900/10 bg-navy-950 shadow-2xl">
               <img
                 src={CORPORATE_IMAGES.officeTower}
+                loading="lazy"
+                decoding="async"
                 alt={t.home.overviewImageAlt}
                 className="h-60 w-full object-cover sm:h-80 lg:h-[26rem]"
               />
@@ -170,6 +174,8 @@ function Home() {
                 <div className="relative aspect-[16/10] overflow-hidden bg-navy-950">
                   <img
                     src={biz.image}
+                    loading="lazy"
+                    decoding="async"
                     alt={bizT.imageAlt}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -240,6 +246,8 @@ function Home() {
             <div className="relative aspect-[16/10] bg-navy-950 sm:aspect-[16/9] lg:col-span-5 lg:aspect-auto lg:min-h-72">
               <img
                 src={CORPORATE_IMAGES.team}
+                loading="lazy"
+                decoding="async"
                 alt={t.home.teamImageAlt}
                 className="absolute inset-0 h-full w-full object-cover"
               />

@@ -60,6 +60,8 @@ function Careers() {
           <div className="relative aspect-[16/10] bg-navy-950 sm:aspect-[16/9] lg:col-span-5 lg:aspect-auto lg:min-h-64">
             <img
               src={CORPORATE_IMAGES.team}
+              loading="lazy"
+              decoding="async"
               alt={t.careers.cultureImageAlt}
               className="absolute inset-0 h-full w-full object-cover"
             />

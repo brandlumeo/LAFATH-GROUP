@@ -37,7 +37,7 @@ function Contact() {
         eyebrow={t.contact.heroEyebrow}
         title={t.contact.heroTitle}
         description={t.contact.heroDescription}
-        image={CORPORATE_IMAGES.enterprise}
+        image={CORPORATE_IMAGES.contactHero}
       />
 
       {/* Contact Info + Contact Form */}
@@ -48,6 +48,8 @@ function Contact() {
             <div className="overflow-hidden rounded-3xl border border-navy-900/12 bg-navy-950 shadow-lg">
               <img
                 src={CORPORATE_IMAGES.officeTower}
+                loading="lazy"
+                decoding="async"
                 alt={t.contact.officeImageAlt}
                 className="h-48 w-full object-cover"
               />

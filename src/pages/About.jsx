@@ -43,6 +43,8 @@ function About() {
           <div className="overflow-hidden rounded-3xl border border-navy-900/12 bg-navy-950 shadow-2xl lg:col-span-6">
             <img
               src={CORPORATE_IMAGES.architecture}
+              loading="lazy"
+              decoding="async"
               alt={t.about.architectureImageAlt}
               className="h-60 w-full object-cover sm:h-80 lg:h-[26rem]"
             />
@@ -90,6 +92,8 @@ function About() {
           <div className="overflow-hidden rounded-3xl border border-navy-900/12 bg-navy-950 shadow-xl lg:col-span-5">
             <img
               src={CORPORATE_IMAGES.meeting}
+              loading="lazy"
+              decoding="async"
               alt={t.about.meetingImageAlt}
               className="h-60 w-full object-cover sm:h-80 lg:h-96"
             />
