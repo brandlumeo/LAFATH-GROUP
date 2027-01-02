@@ -149,24 +149,8 @@ function Home() {
         </div>
       </section>
 
-      {/* Corporate Highlights Counter Band */}
-      <section className="bg-navy-950 text-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-white/10 px-4 sm:px-6 lg:grid-cols-4 lg:divide-y-0 lg:px-8">
-          {t.home.highlights.map((item) => (
-            <div key={item.label} className="px-2 py-7 text-center sm:px-4 sm:py-12">
-              <p className="font-display text-3xl font-semibold tracking-wider text-white sm:text-4xl">
-                {item.value}
-              </p>
-              <p className="mt-2 text-[11px] font-semibold tracking-[0.2em] text-white/65 uppercase">
-                {item.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* Our Businesses Visual Sector Grid */}
-      <section id="businesses" className="mx-auto max-w-7xl px-4 py-11 sm:px-6 sm:py-16 lg:py-24 lg:px-8">
+      <section id="businesses" className="mx-auto max-w-7xl border-t border-navy-900/10 px-4 py-11 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
         <div className="flex flex-col justify-between gap-4 border-b border-navy-900/10 pb-8 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-semibold tracking-[0.24em] text-navy-700 uppercase">

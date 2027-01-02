@@ -167,7 +167,6 @@ function Footer() {
         {/* Bottom Copyright Bar */}
         <div className="mt-10 flex flex-col items-center justify-between gap-3 text-center md:text-left border-t border-white/10 pt-6 text-xs text-white/55 md:flex-row">
           <p>&copy; {CURRENT_YEAR} {t.brandName} ({CONTACT_INFO.domain}). {t.footer.rightsReserved}</p>
-          <p>{t.footer.languageNote}</p>
         </div>
       </div>
     </footer>
