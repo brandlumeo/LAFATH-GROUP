@@ -1,88 +1,148 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BUSINESSES, CONTACT_INFO, CORPORATE_IMAGES, DESKTOP_HERO_IMAGES, HOME_HERO_IMAGES } from '../data/navigation'
+import { BUSINESSES, CONTACT_INFO, CORPORATE_IMAGES } from '../data/navigation'
 import { useLanguage } from '../hooks/useLanguage'
 
 function Home() {
   const { t } = useLanguage()
-  const [heroIndex, setHeroIndex] = useState(0)
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion || HOME_HERO_IMAGES.length <= 1) return undefined
-
-    const timer = window.setInterval(() => {
-      setHeroIndex((prev) => (prev + 1) % HOME_HERO_IMAGES.length)
-    }, 4500)
-
-    return () => window.clearInterval(timer)
-  }, [])
 
   return (
     <div className="bg-white text-navy-900">
-      {/* Full-Bleed Corporate Photographic Hero */}
-      <section className="relative flex min-h-[32rem] min-h-dvh overflow-hidden bg-black text-white md:h-screen">
-        {HOME_HERO_IMAGES.map((imgSrc, index) => (
-          <picture key={imgSrc}>
-            {DESKTOP_HERO_IMAGES[imgSrc] && (
-              <source media="(min-width: 768px) and (orientation: landscape)" srcSet={DESKTOP_HERO_IMAGES[imgSrc]} />
-            )}
-            <img
-              src={imgSrc}
-              fetchPriority={index === 0 ? 'high' : 'auto'}
-              decoding="async"
-              alt={index === heroIndex ? t.home.heroImageAlt : ''}
-              aria-hidden={index !== heroIndex}
-              className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
-                index === heroIndex ? 'opacity-100' : 'opacity-0'
-              }`}
-            />
-          </picture>
-        ))}
+      {/* Creative Architectural Corporate Hero */}
+      <section className="relative flex min-h-[34rem] min-h-dvh overflow-hidden bg-gradient-to-br from-navy-950 via-[#081d3d] to-navy-900 text-white md:h-screen">
+        {/* Masked architectural grid */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/25"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25"
+          className="bg-navy-grid hero-grid-mask pointer-events-none absolute inset-0 opacity-70"
         />
 
-        <div className="relative mx-auto flex h-full w-full max-w-7xl flex-col justify-center px-4 pt-20 pb-10 sm:px-6 sm:pt-28 sm:pb-14 lg:px-8 lg:pt-32 lg:pb-16">
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-3">
-              <span className="h-px w-10 shrink-0 bg-white/70" />
-              <p className="text-[11px] font-semibold tracking-[0.28em] text-white/90 uppercase">
-                {CONTACT_INFO.domain} &middot; {t.home.heroEyebrowSuffix}
+        {/* Soft animated ambient light orbs */}
+        <div
+          aria-hidden="true"
+          className="hero-drift pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-navy-600/35 blur-3xl sm:h-[28rem] sm:w-[28rem]"
+        />
+        <div
+          aria-hidden="true"
+          className="hero-drift pointer-events-none absolute right-0 -bottom-32 h-80 w-80 rounded-full bg-blue-400/20 blur-3xl [animation-delay:-7s] sm:h-[30rem] sm:w-[30rem]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/3 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-sky-300/10 blur-3xl sm:h-96 sm:w-96"
+        />
+
+        {/* Watermark display monogram */}
+        <span
+          aria-hidden="true"
+          className="font-display pointer-events-none absolute -right-10 bottom-6 hidden text-[14rem] leading-none font-bold tracking-widest text-white/[0.03] select-none lg:block xl:text-[18rem]"
+        >
+          LAFATH
+        </span>
+
+        {/* Main hero content */}
+        <div className="relative mx-auto flex h-full w-full max-w-7xl flex-col justify-center px-4 pt-24 pb-16 sm:px-6 sm:pt-28 sm:pb-20 lg:px-8 lg:pt-28 lg:pb-16">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            {/* Left Editorial Column */}
+            <div className="max-w-3xl lg:col-span-7">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/[0.06] px-4 py-1.5 backdrop-blur-md">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-200 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
+                </span>
+                <p className="text-[10px] font-semibold tracking-[0.24em] text-white/90 uppercase sm:text-[11px]">
+                  {CONTACT_INFO.domain} &middot; {t.home.heroEyebrowSuffix}
+                </p>
+              </div>
+
+              <h1 className="font-display mt-6 bg-gradient-to-b from-white via-white to-blue-200/80 bg-clip-text text-[clamp(2.1rem,6.5vw,4.75rem)] leading-[1.06] font-semibold tracking-[0.06em] text-transparent uppercase">
+                {t.brandName}
+              </h1>
+
+              <div className="mt-5 flex items-start gap-4">
+                <span className="mt-3 hidden h-px w-10 shrink-0 bg-gradient-to-r from-white/70 to-transparent sm:block" />
+                <p className="font-serif text-lg text-white/90 italic sm:text-2xl">
+                  {t.home.heroSubtitle}
+                </p>
+              </div>
+
+              <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
+                {t.home.heroDescription}
               </p>
+
+              <div className="mt-8 flex flex-col items-stretch gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center">
+                <a
+                  href={CONTACT_INFO.storeHref}
+                  className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-navy-950 uppercase shadow-[0_12px_36px_-8px_rgba(255,255,255,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50"
+                >
+                  <span>{t.home.heroPrimaryCta}</span>
+                  <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+                </a>
+                <Link
+                  to="/about"
+                  className="rounded-full border border-white/35 bg-white/[0.05] px-7 py-3.5 text-center text-xs font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-sm transition-all duration-200 hover:border-white/60 hover:bg-white/15"
+                >
+                  {t.home.heroSecondaryCta}
+                </Link>
+              </div>
             </div>
 
-            <h1 className="font-display mt-4 text-[clamp(1.85rem,6.2vw,4.5rem)] leading-[1.1] font-semibold tracking-[0.06em] text-white uppercase sm:mt-5">
-              {t.brandName}
-            </h1>
-            <p className="mt-3 font-serif text-lg text-white/95 italic sm:mt-4 sm:text-2xl">
-              {t.home.heroSubtitle}
-            </p>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/90 sm:mt-5 sm:text-base">
-              {t.home.heroDescription}
-            </p>
+            {/* Right Kinetic Geometric Centerpiece */}
+            <div className="hidden lg:col-span-5 lg:flex lg:items-center lg:justify-center">
+              <div className="relative flex h-[23rem] w-[23rem] items-center justify-center xl:h-[26rem] xl:w-[26rem]">
+                {/* Outer slowly rotating ring */}
+                <div
+                  aria-hidden="true"
+                  className="hero-orbit absolute inset-0 rounded-full border border-white/15"
+                >
+                  <span className="absolute top-0 left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_14px_rgba(255,255,255,0.8)]" />
+                  <span className="absolute right-0 bottom-1/4 h-1.5 w-1.5 translate-x-1/2 rounded-full bg-sky-200/80" />
+                </div>
 
-            <div className="mt-7 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
-              <a
-                href={CONTACT_INFO.storeHref}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-navy-950 uppercase shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50"
-              >
-                <span>{t.home.heroPrimaryCta}</span>
-                <span aria-hidden="true">&rarr;</span>
-              </a>
-              <Link
-                to="/about"
-                className="rounded-full border border-white/55 bg-black/35 px-7 py-3.5 text-center text-xs font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-sm transition-colors hover:bg-white/20"
-              >
-                {t.home.heroSecondaryCta}
-              </Link>
+                {/* Middle dashed counter-rotating ring */}
+                <div
+                  aria-hidden="true"
+                  className="hero-orbit-reverse absolute inset-7 rounded-full border border-dashed border-white/20"
+                >
+                  <span className="absolute bottom-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-blue-200 shadow-[0_0_10px_rgba(191,219,254,0.8)]" />
+                </div>
+
+                {/* Inner subtle ring */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-16 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-sm"
+                />
+
+                {/* Crosshair architectural axes */}
+                <span aria-hidden="true" className="absolute inset-x-4 top-1/2 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+                <span aria-hidden="true" className="absolute inset-y-4 left-1/2 w-px bg-gradient-to-b from-transparent via-white/15 to-transparent" />
+
+                {/* Floating prism card */}
+                <div className="hero-float relative flex h-36 w-36 rotate-45 items-center justify-center rounded-3xl border border-white/30 bg-gradient-to-br from-white/15 via-white/[0.05] to-transparent shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] backdrop-blur-md">
+                  <div className="flex -rotate-45 flex-col items-center text-center">
+                    <span className="navbar-logo hero-prism-logo drop-shadow-[0_4px_20px_rgba(255,255,255,0.25)]" aria-hidden="true">
+                      <img
+                        src={import.meta.env.BASE_URL + 'lafath-logo.jpeg'}
+                        alt=""
+                        width="1080"
+                        height="900"
+                      />
+                    </span>
+                    <span className="mt-2 h-px w-10 bg-white/50" />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
+
+          {/* Minimal scroll cue */}
+          <a
+            href="#businesses"
+            aria-label={t.home.sectorsTitle}
+            className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-white/55 transition-colors hover:text-white md:flex"
+          >
+            <span className="h-9 w-px bg-gradient-to-b from-transparent via-white/55 to-white" />
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-3.5 w-3.5" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3.5 6.5L8 11l4.5-4.5" />
+            </svg>
+          </a>
         </div>
       </section>
 
