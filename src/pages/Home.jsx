@@ -84,7 +84,7 @@ function Home() {
               </div>
             </div>
 
-            {/* Right Kinetic Geometric Centerpiece */}
+            {/* Right emblem with orbiting rings */}
             <div className="hidden lg:col-span-5 lg:flex lg:items-center lg:justify-center">
               <div className="relative flex h-[23rem] w-[23rem] items-center justify-center xl:h-[26rem] xl:w-[26rem]">
                 {/* Outer slowly rotating ring */}
@@ -110,24 +110,15 @@ function Home() {
                   className="absolute inset-16 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-sm"
                 />
 
-                {/* Crosshair architectural axes */}
-                <span aria-hidden="true" className="absolute inset-x-4 top-1/2 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-                <span aria-hidden="true" className="absolute inset-y-4 left-1/2 w-px bg-gradient-to-b from-transparent via-white/15 to-transparent" />
-
-                {/* Floating prism card */}
-                <div className="hero-float relative flex h-36 w-36 rotate-45 items-center justify-center rounded-3xl border border-white/30 bg-gradient-to-br from-white/15 via-white/[0.05] to-transparent shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] backdrop-blur-md">
-                  <div className="flex -rotate-45 flex-col items-center text-center">
-                    <span className="navbar-logo hero-prism-logo drop-shadow-[0_4px_20px_rgba(255,255,255,0.25)]" aria-hidden="true">
-                      <img
-                        src={import.meta.env.BASE_URL + 'lafath-logo.jpeg'}
-                        alt=""
-                        width="1080"
-                        height="900"
-                      />
-                    </span>
-                    <span className="mt-2 h-px w-10 bg-white/50" />
-                  </div>
-                </div>
+                {/* Same emblem as the navigation bar */}
+                <span className="navbar-logo hero-center-logo" aria-hidden="true">
+                  <img
+                    src={import.meta.env.BASE_URL + 'lafath-logo.jpeg'}
+                    alt=""
+                    width="1080"
+                    height="900"
+                  />
+                </span>
               </div>
             </div>
           </div>

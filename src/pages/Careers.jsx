@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import PageHero from '../components/PageHero'
+import CreativeHero from '../components/CreativeHero'
 import { CORPORATE_IMAGES } from '../data/navigation'
 import { useLanguage } from '../hooks/useLanguage'
 
@@ -9,6 +9,10 @@ const JOB_IDS = [
   'trading-executive',
   'garage-advisor',
 ]
+
+// Hero staircase, listed from the bottom step to the top one.
+const STEP_OFFSETS = ['', 'pl-4 sm:pl-12', 'pl-8 sm:pl-24', 'pl-12 sm:pl-36']
+const STEP_TONES = ['bg-navy-800', 'bg-navy-700', 'bg-navy-600', 'bg-[#2a5ba6]']
 
 const INITIAL_FORM = {
   fullName: '',
@@ -47,12 +51,35 @@ function Careers() {
 
   return (
     <div className="bg-white text-navy-900">
-      <PageHero
+      <CreativeHero
         eyebrow={t.careers.heroEyebrow}
         title={t.careers.heroTitle}
         description={t.careers.heroDescription}
-        image={CORPORATE_IMAGES.meeting}
-      />
+      >
+        {/* Career staircase: each step jumps to the form with that role selected */}
+        <ul className="flex flex-col-reverse gap-3">
+          {JOB_IDS.map((jobId, index) => {
+            const job = t.careers.jobs[jobId]
+            return (
+              <li key={jobId} className={STEP_OFFSETS[index]}>
+                <button
+                  type="button"
+                  onClick={() => handleSelectRole(jobId)}
+                  className={`group flex w-full items-center justify-between gap-4 rounded-2xl border border-white/15 px-5 py-4 text-left transition-colors duration-200 hover:border-white hover:bg-white hover:text-navy-950 ${STEP_TONES[index]}`}
+                >
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold sm:text-base">{job.title}</span>
+                    <span className="mt-1 block text-xs opacity-80">
+                      {job.division} &middot; {job.location}
+                    </span>
+                  </span>
+                  <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </CreativeHero>
 
       {/* Culture Highlight Banner */}
       <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">

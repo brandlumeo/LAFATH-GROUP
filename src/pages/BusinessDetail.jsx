@@ -1,7 +1,17 @@
 import { Link, useParams } from 'react-router-dom'
-import PageHero from '../components/PageHero'
+import CreativeHero from '../components/CreativeHero'
 import { BUSINESSES, CONTACT_INFO } from '../data/navigation'
 import { useLanguage } from '../hooks/useLanguage'
+
+const PANEL_TONES = {
+  boutique: 'bg-navy-800',
+  men: 'bg-navy-700',
+  trading: 'bg-navy-600',
+  garage: 'bg-[#2a5ba6]',
+}
+
+const HERO_CTA_CLASS =
+  'inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline'
 
 function BusinessDetail() {
   const { slug } = useParams()
@@ -11,12 +21,58 @@ function BusinessDetail() {
 
   return (
     <div className="bg-white text-navy-900">
-      <PageHero
+      <CreativeHero
         eyebrow={`${bizT.category} · ${bizT.status}`}
         title={bizT.name}
         description={bizT.description}
-        image={business.image}
-      />
+      >
+        {/* Row of shopfront doors: the current division stands open, the others link across */}
+        <div className="flex h-80 gap-2 sm:h-96 sm:gap-3">
+          {BUSINESSES.map((item) => {
+            const itemT = t.businesses[item.id]
+
+            if (item.id === business.id) {
+              return (
+                <div
+                  key={item.id}
+                  className="flex min-w-0 flex-1 flex-col justify-between rounded-2xl bg-white p-5 text-navy-950 sm:p-8"
+                >
+                  <p className="text-xs font-semibold text-navy-700 sm:text-sm">{itemT.status}</p>
+                  <div>
+                    <p className="font-display text-xl leading-snug font-semibold sm:text-3xl [html[lang=ml]_&]:text-base sm:[html[lang=ml]_&]:text-2xl">
+                      {itemT.detailHeading}
+                    </p>
+                    <div className="mt-5">
+                      {item.isLive ? (
+                        <a href={CONTACT_INFO.storeHref} className={HERO_CTA_CLASS}>
+                          {itemT.actionLabel} <span aria-hidden="true">&rarr;</span>
+                        </a>
+                      ) : (
+                        <Link to="/contact" className={HERO_CTA_CLASS}>
+                          {itemT.detailCta} <span aria-hidden="true">&rarr;</span>
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )
+            }
+
+            return (
+              <Link
+                key={item.id}
+                to={item.to}
+                aria-label={itemT.name}
+                className={`flex w-12 shrink-0 items-end justify-center rounded-2xl border border-white/15 pb-5 text-white transition-[width,background-color,color] duration-300 hover:bg-blue-100 hover:text-navy-950 sm:w-20 sm:hover:w-24 ${PANEL_TONES[item.id]}`}
+              >
+                <span className="font-display rotate-180 text-base font-semibold whitespace-nowrap [writing-mode:vertical-rl] sm:text-xl">
+                  {itemT.shortName}
+                </span>
+              </Link>
+            )
+          })}
+        </div>
+      </CreativeHero>
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import PageHero from '../components/PageHero'
+import CreativeHero from '../components/CreativeHero'
 import { CORPORATE_IMAGES } from '../data/navigation'
 import { useLanguage } from '../hooks/useLanguage'
 
@@ -40,6 +40,9 @@ function News() {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const { t } = useLanguage()
 
+  const leadStory = NEWS_ITEMS.find((item) => item.featured)
+  const leadT = t.news.items[leadStory.id]
+
   const filteredNews =
     selectedCategory === 'All'
       ? NEWS_ITEMS
@@ -51,12 +54,50 @@ function News() {
 
   return (
     <div className="bg-white text-navy-900">
-      <PageHero
+      <CreativeHero
         eyebrow={t.news.heroEyebrow}
         title={t.news.heroTitle}
         description={t.news.heroDescription}
-        image={CORPORATE_IMAGES.officeTower}
-      />
+        footer={
+          <div className="relative overflow-hidden border-t border-white/15 bg-navy-950/60 py-4">
+            <div className="news-ticker flex w-max">
+              {[0, 1].map((copy) => (
+                <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0">
+                  {NEWS_ITEMS.map((item) => (
+                    <li key={item.id} className="flex items-center gap-3 pr-12 text-sm whitespace-nowrap">
+                      <span className="font-semibold text-blue-200">{t.news.items[item.id].date}</span>
+                      <span className="text-white/85">{t.news.items[item.id].title}</span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        }
+      >
+        {/* Lead story on top of a fanned stack of pages */}
+        <div className="relative mx-auto max-w-md px-3 py-6 lg:mr-4">
+          <div aria-hidden="true" className="absolute inset-x-3 inset-y-6 rotate-6 rounded-2xl bg-navy-600" />
+          <div aria-hidden="true" className="absolute inset-x-3 inset-y-6 rotate-2 rounded-2xl bg-blue-200" />
+          <Link
+            to={leadStory.ctaTo}
+            className="group relative block -rotate-2 rounded-2xl bg-white p-7 text-navy-950 shadow-2xl transition-transform duration-300 hover:rotate-0 sm:p-9"
+          >
+            <span className="flex items-center justify-between gap-4 border-b border-navy-900/15 pb-4 text-xs font-semibold text-navy-700">
+              <span>{leadT.categoryLabel}</span>
+              <span>{leadT.date}</span>
+            </span>
+            <span className="font-display mt-5 block text-xl leading-snug font-semibold sm:text-2xl">
+              {leadT.title}
+            </span>
+            <span className="mt-4 block text-sm leading-relaxed text-navy-900/75">{leadT.summary}</span>
+            <span className="mt-6 flex items-center gap-2 text-sm font-semibold">
+              {leadT.ctaLabel}
+              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+            </span>
+          </Link>
+        </div>
+      </CreativeHero>
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         {/* Category Filter */}

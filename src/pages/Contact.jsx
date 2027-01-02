@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import PageHero from '../components/PageHero'
+import CreativeHero from '../components/CreativeHero'
 import { BUSINESSES, CONTACT_INFO, CORPORATE_IMAGES } from '../data/navigation'
 import { useLanguage } from '../hooks/useLanguage'
 
@@ -10,6 +10,16 @@ const INITIAL_CONTACT = {
   topicId: 'general',
   message: '',
 }
+
+const HERO_CHANNELS = [
+  {
+    labelKey: 'phoneLabel',
+    value: CONTACT_INFO.phone,
+    href: `tel:${CONTACT_INFO.phone.replace(/\s+/g, '')}`,
+  },
+  { labelKey: 'emailLabel', value: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}` },
+  { labelKey: 'messagingLabel', href: CONTACT_INFO.whatsappHref, external: true },
+]
 
 function Contact() {
   const [formData, setFormData] = useState(INITIAL_CONTACT)
@@ -33,12 +43,41 @@ function Contact() {
 
   return (
     <div className="bg-white text-navy-900">
-      <PageHero
+      <CreativeHero
         eyebrow={t.contact.heroEyebrow}
         title={t.contact.heroTitle}
         description={t.contact.heroDescription}
-        image={CORPORATE_IMAGES.contactHero}
-      />
+      >
+        {/* Staggered conversation made of the real contact channels */}
+        <ul className="space-y-4">
+          {HERO_CHANNELS.map((channel, index) => (
+            <li
+              key={channel.labelKey}
+              className={index === 1 ? 'sm:pl-20' : index === 2 ? 'sm:pl-8 sm:pr-12' : 'sm:pr-20'}
+            >
+              <a
+                href={channel.href}
+                {...(channel.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                className={`group flex items-center justify-between gap-4 rounded-3xl px-6 py-5 transition-transform duration-200 hover:-translate-y-1 ${
+                  index === 1
+                    ? 'rounded-br-md bg-white text-navy-950'
+                    : 'rounded-bl-md border border-white/20 bg-navy-800/80 text-white'
+                }`}
+              >
+                <span className="min-w-0">
+                  <span className={`block text-xs font-semibold ${index === 1 ? 'text-navy-700' : 'text-blue-200/90'}`}>
+                    {t.contact[channel.labelKey]}
+                  </span>
+                  <span className="mt-1 block text-lg font-semibold sm:text-xl">
+                    {channel.value ?? t.contact.chatWhatsapp}
+                  </span>
+                </span>
+                <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </CreativeHero>
 
       {/* Contact Info + Contact Form */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">

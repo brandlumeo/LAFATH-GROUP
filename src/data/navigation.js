@@ -107,9 +107,9 @@ export const BUSINESSES = [
 
 export const CONTACT_INFO = {
   domain: 'group.lafath.com',
-  phone: '+971 00 000 0000',
+  phone: '+91 81398 14458',
   email: 'info@lafath.com',
-  whatsappHref: 'https://wa.me/',
+  whatsappHref: 'https://wa.me/918139814458',
   mapHref: '/contact#map',
   storeHref: 'https://store.lafath.com/',
 }

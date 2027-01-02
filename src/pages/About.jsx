@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import PageHero from '../components/PageHero'
+import CreativeHero from '../components/CreativeHero'
 import { BUSINESSES, CORPORATE_IMAGES } from '../data/navigation'
 import { useLanguage } from '../hooks/useLanguage'
 
@@ -8,12 +8,40 @@ function About() {
 
   return (
     <div className="bg-white text-navy-900">
-      <PageHero
+      <CreativeHero
         eyebrow={t.about.heroEyebrow}
         title={t.about.heroTitle}
         description={t.about.heroDescription}
-        image={CORPORATE_IMAGES.enterprise}
-      />
+      >
+        {/* One shared name, completed by each division */}
+        <div>
+          <p className="font-display text-[clamp(3rem,8vw,6rem)] leading-tight font-bold text-white">
+            {t.about.nameLabel}
+          </p>
+          <ul className="mt-2">
+            {BUSINESSES.map((business) => {
+              const bizT = t.businesses[business.id]
+              return (
+                <li key={business.id}>
+                  <Link
+                    to={business.to}
+                    className="group flex items-baseline justify-between gap-4 border-t border-white/20 py-3 transition-[padding] duration-300 hover:pl-4 sm:py-4"
+                  >
+                    <span
+                      className={`font-display text-2xl font-semibold transition-colors duration-300 group-hover:text-white sm:text-4xl ${
+                        business.isLive ? 'text-white' : 'text-blue-200/70'
+                      }`}
+                    >
+                      {bizT.shortName}
+                    </span>
+                    <span className="shrink-0 text-xs font-semibold text-blue-200 sm:text-sm">{bizT.status}</span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </CreativeHero>
 
       {/* Name and Meaning with Architecture Image */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">

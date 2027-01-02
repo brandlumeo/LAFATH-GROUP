@@ -312,7 +312,7 @@ export const TRANSLATIONS = {
       placeholders: {
         fullName: 'Your full name',
         email: 'you@example.com',
-        phone: '+971 00 000 0000',
+        phone: '+91 00000 00000',
         resumeLink: 'https://...',
         message: 'Briefly tell us about your experience...',
       },
@@ -351,7 +351,7 @@ export const TRANSLATIONS = {
       placeholders: {
         name: 'Full name',
         email: 'you@example.com',
-        phone: '+971 00 000 0000',
+        phone: '+91 00000 00000',
         message: 'How can we assist you?',
       },
       generalInquiry: 'General Inquiry',
@@ -675,7 +675,7 @@ export const TRANSLATIONS = {
       placeholders: {
         fullName: 'നിങ്ങളുടെ പൂർണ്ണമായ പേര്',
         email: 'you@example.com',
-        phone: '+971 00 000 0000',
+        phone: '+91 00000 00000',
         resumeLink: 'https://...',
         message: 'നിങ്ങളുടെ പ്രവൃത്തിപരിചയത്തെക്കുറിച്ച് ചുരുക്കമായി എഴുതുക...',
       },
@@ -714,7 +714,7 @@ export const TRANSLATIONS = {
       placeholders: {
         name: 'പൂർണ്ണമായ പേര്',
         email: 'you@example.com',
-        phone: '+971 00 000 0000',
+        phone: '+91 00000 00000',
         message: 'ഞങ്ങൾക്ക് എങ്ങനെ സഹായിക്കാനാകും?',
       },
       generalInquiry: 'പൊതുവായ അന്വേഷണം',
